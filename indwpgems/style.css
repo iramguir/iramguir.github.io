@@ -1,0 +1,108 @@
+/*
+Theme Name: IndWpGems
+Theme URI: https://indwpgems.example.com
+Author: Indunil Ramadasa
+Author URI: https://indunil.dev
+Description: A minimalist, elegant, and professional WooCommerce theme for premium gemstone e‑commerce. Fully responsive with Smart Slider 3 hero banner support and modular sections inspired by Punsiri Gems.
+Version: 1.0.0
+Tested up to: 6.6
+Requires at least: 6.0
+Requires PHP: 7.4
+Text Domain: indwpgems
+Tags: e-commerce, woocommerce, custom-colors, custom-logo, custom-menu, one-column, two-columns, accessibility-ready, responsive-layout
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+/* Root palette */
+:root{
+  --ind-primary:#0a1f44;        /* deep navy */
+  --ind-primary-700:#1e3a8a;    /* royal blue */
+  --ind-accent:#0ea5e9;         /* refined teal/blue accent */
+  --ind-text:#0b1220;           /* near-black for high contrast */
+  --ind-muted:#6b7280;          /* neutral gray for meta */
+  --ind-border:#e5e7eb;         /* light border */
+  --ind-bg:#ffffff;             /* white */
+  --ind-bg-alt:#f8fafc;         /* subtle off-white */
+}
+
+/* Basic reset and typography */
+html { box-sizing: border-box; scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: inherit; }
+body{
+  margin:0; color:var(--ind-text); background:var(--ind-bg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif; line-height:1.6; font-size:16px;
+}
+img{ max-width:100%; height:auto; display:block; }
+a{ color:var(--ind-primary-700); text-decoration:none; }
+a:hover{ color:var(--ind-accent); }
+
+/* Layout helpers */
+.container{ width:min(1200px, 92vw); margin:0 auto; }
+.section{ padding: clamp(36px, 6vw, 72px) 0; }
+.section-title{ font-size: clamp(22px, 2.2vw, 30px); margin:0 0 20px; letter-spacing:.02em; color:var(--ind-primary); text-transform:uppercase; }
+.section-sub{ color:var(--ind-muted); margin-top:-8px; margin-bottom:26px; }
+.btn{ display:inline-block; padding:12px 18px; border:1px solid var(--ind-primary-700); color:var(--ind-primary-700); border-radius:999px; transition:.2s ease; font-weight:600; letter-spacing:.02em; }
+.btn:hover{ background:var(--ind-primary-700); color:#fff; }
+.btn-accent{ border-color:var(--ind-accent); color:#fff; background:var(--ind-accent); }
+
+/* Header */
+.site-header{ position:fixed; top:0; left:0; right:0; z-index:999; background:rgba(255,255,255,0.92); backdrop-filter:saturate(120%) blur(6px); border-bottom:1px solid var(--ind-border); transition: box-shadow .2s ease, background .2s ease; }
+.site-header.is-scrolled{ box-shadow:0 6px 24px rgba(0,0,0,.06); background:#fff; }
+.header-inner{ display:flex; align-items:center; justify-content:space-between; padding:12px 18px; }
+.site-logo img{ height:38px; width:auto; }
+.primary-nav ul{ margin:0; padding:0; list-style:none; display:flex; gap: clamp(14px, 2vw, 28px); align-items:center; }
+.primary-nav a{ color:var(--ind-text); font-weight:600; }
+
+/* Hero (Smart Slider area relies on plugin CSS). Provide sizing container. */
+.hero{ margin-top:72px; } /* space for fixed header */
+.hero .hero-inner{ position:relative; }
+.hero .overlay-text{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; padding: clamp(20px, 6vw, 80px); color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.45); pointer-events:none; }
+.hero .overlay-text h1{ font-size: clamp(28px, 4.5vw, 56px); margin:0 0 8px; letter-spacing:.04em; }
+.hero .overlay-text p{ max-width:min(680px, 90%); font-size: clamp(14px, 1.4vw, 18px); opacity:.9; margin:0; }
+
+/* Grid blocks (loose stones, layouts, etc.) */
+.grid{ display:grid; gap: clamp(16px, 2.4vw, 28px); }
+.grid.cols-2{ grid-template-columns:1fr; }
+.grid.cols-3{ grid-template-columns:1fr; }
+.grid.cols-4{ grid-template-columns:1fr 1fr; }
+@media(min-width:700px){ .grid.cols-3{ grid-template-columns: repeat(3, 1fr); } }
+@media(min-width:900px){ .grid.cols-4{ grid-template-columns: repeat(4, 1fr); } }
+.card{ background:var(--ind-bg-alt); border:1px solid var(--ind-border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+.card .card-body{ padding:18px; }
+.card h3{ margin:0 0 10px; font-size:18px; color:var(--ind-primary); letter-spacing:.02em; }
+.card p{ margin:0 0 14px; color:var(--ind-muted); }
+
+/* Featured products */
+.products .product{ border-radius:14px; overflow:hidden; background:#fff; border:1px solid var(--ind-border); padding:12px; }
+.woocommerce ul.products li.product .button{ border-radius:999px; font-weight:600; }
+
+/* Info section */
+.info{ display:grid; grid-template-columns:1fr; gap:24px; }
+@media(min-width:900px){ .info{ grid-template-columns:1.1fr .9fr; align-items:center; } }
+.info .logo-row{ display:flex; flex-wrap:wrap; gap:14px 18px; margin-top:16px; opacity:.85; }
+.info .logo-row img{ height:36px; filter:grayscale(100%); opacity:.9; }
+
+/* Shape/Color grids */
+.icon-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+@media(min-width:600px){ .icon-grid{ grid-template-columns: repeat(5, 1fr); } }
+@media(min-width:900px){ .icon-grid{ grid-template-columns: repeat(8, 1fr); } }
+.icon-tile{ background:var(--ind-bg-alt); border:1px solid var(--ind-border); border-radius:14px; padding:16px; text-align:center; transition:.2s ease; }
+.icon-tile:hover{ transform: translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.06); }
+.icon-tile img{ margin: 0 auto 8px; max-height:54px; }
+.icon-tile span{ display:block; font-size:13px; color:var(--ind-text); font-weight:600; }
+
+/* Footer */
+.site-footer{ background:var(--ind-bg-alt); border-top:1px solid var(--ind-border); padding:30px 0; color:var(--ind-muted); }
+.site-footer .copyright{ font-size:13px; }
+
+/* Cookie notice */
+.cookie-bar{ position:fixed; bottom:14px; right:14px; left:14px; z-index:9999; background:#0b1220; color:#fff; border-radius:12px; padding:14px 16px; display:flex; gap:12px; align-items:center; box-shadow:0 8px 28px rgba(0,0,0,.2); }
+.cookie-bar .accept{ margin-left:auto; background:var(--ind-accent); color:#fff; border:none; padding:10px 14px; border-radius:999px; cursor:pointer; font-weight:700; }
+.cookie-bar.hidden{ display:none; }
+
+/* Utility */
+.text-center{ text-align:center; }
+.m-0{ margin:0; }
+.mt-s{ margin-top:10px; }
+.mt-m{ margin-top:20px; }
+.mt-l{ margin-top:32px; }
