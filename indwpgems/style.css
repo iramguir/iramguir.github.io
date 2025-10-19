@@ -1,0 +1,87 @@
+/*
+Theme Name: IndWpGems
+Theme URI: https://example.com/indwpgems
+Author: Indunil Ramadasa
+Author URI: https://example.com/
+Description: A minimalist, elegant, and professional WooCommerce theme for high-end gemstone e-commerce. Fully responsive with Smart Slider 3 hero support and modular sections.
+Version: 1.0.0
+Tested up to: 6.6
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: indwpgems
+Tags: e-commerce, woocommerce, custom-colors, custom-logo, custom-menu, one-column, two-columns, right-sidebar, grid-layout, featured-images, theme-options, accessibility-ready
+*/
+
+/* Root palette inspired by premium whites/blues */
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1e293b; /* slate-800 */
+  --color-muted: #64748b; /* slate-500 */
+  --color-primary: #0f4c81; /* deep sapphire */
+  --color-primary-600: #0a3a62;
+  --color-accent: #00a3c4; /* teal accent */
+  --color-border: #e2e8f0;
+}
+
+/* Basic reset and typography */
+html { box-sizing: border-box; scroll-behavior: smooth; }
+*, *:before, *:after { box-sizing: inherit; }
+body {
+  margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--color-text); background: var(--color-bg); line-height: 1.6;
+}
+a { color: var(--color-primary); text-decoration: none; }
+a:hover, a:focus { color: var(--color-accent); text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* Layout helpers */
+.container { width: min(1200px, 92%); margin-inline: auto; }
+.grid { display: grid; gap: 1.5rem; }
+.btn { display: inline-block; padding: .75rem 1.25rem; border-radius: 999px; background: var(--color-primary); color: #fff; border: none; cursor: pointer; transition: background .2s ease; }
+.btn.outline { background: transparent; color: var(--color-primary); border: 1px solid var(--color-primary); }
+.btn:hover { background: var(--color-primary-600); color: #fff; text-decoration: none; }
+.screen-reader-text { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.screen-reader-text:focus { position: static; width: auto; height: auto; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,.95); backdrop-filter: saturate(180%) blur(8px); border-bottom: 1px solid var(--color-border);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; padding: .75rem 0; }
+.site-branding { display: flex; align-items: center; gap: .75rem; font-weight: 600; letter-spacing: .06em; }
+.primary-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1rem; }
+.primary-nav a { padding: .5rem .25rem; border-radius: 6px; }
+.primary-nav a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+.menu-toggle { display: none; background: transparent; border: 0; font-size: 1.25rem; }
+
+/* Hero */
+.hero { position: relative; }
+.hero .smart-slider-wrapper { width: 100%; }
+
+/* Sections */
+.section { padding: clamp(2.5rem, 5vw, 5rem) 0; border-bottom: 1px solid var(--color-border); }
+.section-title { font-size: clamp(1.25rem, 2.4vw, 2rem); letter-spacing: .08em; text-transform: uppercase; color: var(--color-primary); margin: 0 0 1rem; }
+.muted { color: var(--color-muted); }
+.card { border: 1px solid var(--color-border); border-radius: 14px; padding: 1rem; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+.products .product .button { background: var(--color-primary); color: #fff; border-radius: 999px; padding: .5rem 1rem; }
+.products .product .button:hover { background: var(--color-primary-600); }
+
+/* Footer */
+.site-footer { background: #0b1220; color: #d1d5db; padding: 3rem 0; }
+.site-footer a { color: #e5e7eb; }
+
+/* Cookie notice */
+.cookie-bar { position: fixed; bottom: .75rem; right: .75rem; left: .75rem; padding: 1rem; border-radius: 10px; background: rgba(15, 76, 129, .98); color: #fff; display: none; z-index: 1000; }
+.cookie-bar.show { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+/* Responsive navigation */
+@media (max-width: 900px) {
+  .primary-nav { display: none; position: absolute; inset: calc(100% + 1px) auto auto 0; background: #fff; width: 100%; border-bottom: 1px solid var(--color-border); }
+  .primary-nav.open { display: block; }
+  .primary-nav ul { flex-direction: column; gap: 0; }
+  .primary-nav a { display: block; padding: 1rem; }
+  .menu-toggle { display: inline-flex; }
+}

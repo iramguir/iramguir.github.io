@@ -1,0 +1,7 @@
+/* Smart Slider 3 compatibility layer */
+.smart-slider-wrapper { --hero-max-h: min(70vh, 820px); }
+.smart-slider-wrapper .n2-ss-slider-1 { max-height: var(--hero-max-h); }
+.smart-slider-wrapper .n2-ss-slider { border-radius: 0; }
+@media (max-width: 600px) {
+  .smart-slider-wrapper { --hero-max-h: 56vh; }
+}
